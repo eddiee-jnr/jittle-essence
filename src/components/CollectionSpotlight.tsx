@@ -424,6 +424,18 @@ function CarouselCard({ product, index }: { product: Product; index: number }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Order ${product.name} on WhatsApp`}
+          onClick={() => {
+            try {
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'whatsapp_order_click', {
+                  perfume: product.name,
+                  transport_type: 'beacon',
+                });
+              }
+            } catch {
+              // Ensure WhatsApp link always opens even if analytics is blocked
+            }
+          }}
           style={{
             display: 'inline-flex',
             alignItems: 'center',

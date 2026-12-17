@@ -100,7 +100,7 @@ export default function Hero() {
           onTimeUpdate={(e) => {
             if (e.currentTarget.currentTime >= 14) {
               e.currentTarget.currentTime = 0;
-              e.currentTarget.play().catch(() => {});
+              e.currentTarget.play().catch(() => { });
             }
           }}
           style={{
@@ -149,47 +149,6 @@ export default function Hero() {
             alignItems: 'flex-start',
           }}
         >
-          {/* Eyebrow badge */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.55rem',
-              padding: '0.35rem 0.95rem',
-              borderRadius: '999px',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              background: 'rgba(15, 15, 15, 0.75)',
-              backdropFilter: 'blur(12px)',
-              marginBottom: '1.2rem',
-              boxShadow: '0 4px 15px rgba(0, 0, 0, 0.5)',
-            }}
-          >
-            <span
-              style={{
-                width: '6px',
-                height: '6px',
-                borderRadius: '50%',
-                backgroundColor: '#E8D5B7',
-                boxShadow: '0 0 6px rgba(232, 213, 183, 0.6)',
-              }}
-            />
-            <span
-              style={{
-                fontFamily: 'var(--font-sans)',
-                fontSize: '0.64rem',
-                fontWeight: 600,
-                letterSpacing: '0.24em',
-                textTransform: 'uppercase',
-                color: '#E8D5B7',
-              }}
-            >
-              SCENT IS MEMORY · AUTHENTIC LUXURY
-            </span>
-          </motion.div>
-
           {/* High-Impact Editorial Display Title (Clean White + Refined Champagne Italic) */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

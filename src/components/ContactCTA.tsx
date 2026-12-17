@@ -120,6 +120,18 @@ export default function ContactCTA() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  try {
+                    if (typeof window.gtag === 'function') {
+                      window.gtag('event', 'whatsapp_order_click', {
+                        perfume: 'General Inquiry',
+                        transport_type: 'beacon',
+                      });
+                    }
+                  } catch {
+                    // Ensure WhatsApp link always opens even if analytics is blocked
+                  }
+                }}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
